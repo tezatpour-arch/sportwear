@@ -1,0 +1,20 @@
+.profile-panel {
+    margin-bottom: 20px;
+    background: #f8fafc;
+}
+
+.profile-info p {
+    margin: 6px 0;
+}
+
+.profile-actions {
+    margin-top: 10px;
+}
+
+.btn-danger {
+    color: #fff;
+    background: #dc2626;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+}

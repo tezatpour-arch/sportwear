@@ -1,0 +1,58 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+<div class="grid-3">
+
+    <div class="panel">
+        <h3>سفارش‌های جدید</h3>
+        <table>
+            <tr><th>نام</th><th>تعداد</th><th>وضعیت</th></tr>
+            {% for o in orders_new %}
+            <tr>
+                <td>{{ o.name }}</td>
+                <td>{{ o.quantity }}</td>
+                <td><span class="status waiting">در انتظار</span></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="panel">
+        <h3>در حال تولید</h3>
+        <table>
+            <tr><th>نام</th><th>مرحله</th></tr>
+            {% for o in orders_working %}
+            <tr>
+                <td>{{ o.name }}</td>
+                <td><span class="status working">در حال انجام</span></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="panel">
+        <h3>تکمیل شده</h3>
+        <table>
+            <tr><th>نام</th><th>تحویل</th></tr>
+            {% for o in orders_done %}
+            <tr>
+                <td>{{ o.name }}</td>
+                <td><span class="status info">تکمیل</span></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<div class="panel notifications-panel">
+    <h3>اطلاعیه‌ها</h3>
+    <table>
+        {% for n in notifications %}
+        <tr>
+            <td>{{ n.message }}</td>
+            <td>{{ n.created_at|date:"Y/m/d" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

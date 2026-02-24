@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ورود به سیستم سفارش</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body class="login-page">
+
+<div class="login-box">
+    <img src="{% static 'images/logo.png' %}" class="logo" alt="Logo">
+
+    <h2>ورود به سیستم سفارش</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input type="text" name="username" placeholder="نام کاربری" required>
+        <input type="password" name="password" placeholder="رمز عبور" required>
+
+        {% if form.errors %}
+            <p class="error">نام کاربری یا رمز عبور اشتباه است</p>
+        {% endif %}
+
+        <button type="submit">ورود</button>
+    </form>
+</div>
+
+</body>
+</html>

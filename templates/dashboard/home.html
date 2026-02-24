@@ -1,0 +1,111 @@
+{% extends 'base/base.html' %}
+
+{% block page_title %}داشبورد{% endblock %}
+
+{% block content %}
+
+<div class="grid-3">
+    <!-- سفارش‌های جدید -->
+    <div class="panel">
+        <h3>سفارش‌های جدید</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>کد</th>
+                    <th>مدل</th>
+                    <th>تعداد</th>
+                    <th>تاریخ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>101</td>
+                    <td>ست تمرینی</td>
+                    <td>50</td>
+                    <td>1404/11/28</td>
+                </tr>
+                <tr>
+                    <td>102</td>
+                    <td>لباس فوتبال</td>
+                    <td>30</td>
+                    <td>1404/11/29</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- در حال تولید -->
+    <div class="panel">
+        <h3>در حال تولید</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>کد</th>
+                    <th>مرحله</th>
+                    <th>وضعیت</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>98</td>
+                    <td>دوخت</td>
+                    <td class="status working">در حال انجام</td>
+                </tr>
+                <tr>
+                    <td>97</td>
+                    <td>چاپ</td>
+                    <td class="status waiting">در انتظار</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- آماده تحویل -->
+    <div class="panel">
+        <h3>آماده تحویل</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>کد</th>
+                    <th>مدل</th>
+                    <th>تحویل</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>90</td>
+                    <td>گرمکن</td>
+                    <td>امروز</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- اطلاعیه‌ها -->
+<div class="panel notifications-panel">
+    <h3>اطلاعیه‌ها</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>زمان</th>
+                <th>پیام</th>
+                <th>نوع</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>10:20</td>
+                <td>کمبود پارچه در انبار</td>
+                <td class="status danger">هشدار</td>
+            </tr>
+            <tr>
+                <td>09:10</td>
+                <td>سفارش جدید ثبت شد</td>
+                <td class="status info">سیستم</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

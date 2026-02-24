@@ -1,0 +1,138 @@
+{% extends 'base/base.html' %}
+
+{% block page_title %}داشبورد{% endblock %}
+
+{% block content %}
+
+<!-- 🔹 پروفایل کاربر -->
+<div class="panel profile-panel">
+    <h3>پروفایل کاربر</h3>
+
+    <div class="profile-info">
+        <p><strong>نام کامل:</strong> {{ request.user.full_name }}</p>
+        <p><strong>نام کاربری:</strong> {{ request.user.username }}</p>
+        <p><strong>نقش:</strong> {{ request.user.get_role_display }}</p>
+        <p><strong>ایمیل:</strong> {{ request.user.email|default:"—" }}</p>
+    </div>
+
+    <div class="profile-actions">
+        <a href="{% url 'logout' %}" class="btn btn-danger">خروج از حساب</a>
+    </div>
+</div>
+
+<!-- 🔹 داشبورد سفارش‌ها -->
+<div class="grid-3">
+
+    <!-- سفارش‌های جدید -->
+    <div class="panel">
+        <h3>سفارش‌های جدید</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>کد</th>
+                    <th>مدل</th>
+                    <th>تعداد</th>
+                    <th>تاریخ</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in new_orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.title }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>{{ order.created_at|date:"Y/m/d" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="text-align:center;">سفارشی ثبت نشده</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- در حال تولید -->
+    <div class="panel">
+        <h3>در حال تولید</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>کد</th>
+                    <th>مدل</th>
+                    <th>وضعیت</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in in_production %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.title }}</td>
+                    <td class="status working">در حال تولید</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" style="text-align:center;">موردی وجود ندارد</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- آماده تحویل -->
+    <div class="panel">
+        <h3>آماده تحویل</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>کد</th>
+                    <th>مدل</th>
+                    <th>تحویل</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in ready_orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.title }}</td>
+                    <td>{{ order.delivery_date|date:"Y/m/d" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" style="text-align:center;">موردی وجود ندارد</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- 🔹 اطلاعیه‌ها -->
+<div class="panel notifications-panel">
+    <h3>اطلاعیه‌ها</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>زمان</th>
+                <th>پیام</th>
+                <th>نوع</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for n in notifications %}
+            <tr>
+                <td>{{ n.created_at|time:"H:i" }}</td>
+                <td>{{ n.message }}</td>
+                <td class="status {{ n.level }}">{{ n.get_level_display }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="text-align:center;">اطلاعیه‌ای وجود ندارد</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+<!-- templates/orders/order_list.html -->
+<h2>سفارش‌ها</h2>
+
+<h3>در انتظار</h3>
+<table border="1">
+<tr>
+  <th>نام پروژه</th><th>تعداد</th><th>تحویل</th><th>عملیات</th>
+</tr>
+{% for o in orders %}
+{% if o.status == 'waiting' %}
+<tr>
+  <td>{{ o.title }}</td>
+  <td>{{ o.quantity }}</td>
+  <td>{{ o.delivery_date }}</td>
+  <td>
+    <a href="{% url 'orders:edit' o.id %}">ویرایش</a>
+  </td>
+</tr>
+{% endif %}
+{% endfor %}
+</table>
+
+<h3>در حال انجام</h3>
+<table border="1">
+{% for o in orders %}
+{% if o.status == 'working' %}
+<tr>
+  <td>{{ o.title }}</td>
+  <td>{{ o.quantity }}</td>
+  <td>{{ o.delivery_date }}</td>
+</tr>
+{% endif %}
+{% endfor %}
+</table>
+
+<h3>تکمیل شده</h3>
+<table border="1">
+{% for o in orders %}
+{% if o.status == 'done' %}
+<tr>
+  <td>{{ o.title }}</td>
+  <td>{{ o.quantity }}</td>
+  <td>{{ o.delivery_date }}</td>
+</tr>
+{% endif %}
+{% endfor %}
+</table>
